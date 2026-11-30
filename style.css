@@ -2297,7 +2297,7 @@ html.sem-rolagem {
 /* ============ 6. #fim (K: ficha técnica ~40% + fechamento ~60%) ============ */
 #fim {
   overflow: hidden;
-  padding: var(--pad-secao) 0 0;
+  padding: var(--pad-secao) 0 calc(var(--pad-secao) + clamp(3rem, 1.9rem + 4vw, 6.5rem)); /* folga pra vegetação do rodapé, que sobe sobre o creme */
 }
 
 .fim__conteudo {
@@ -2490,22 +2490,210 @@ html.sem-rolagem {
   }
 }
 
-/* Fecho do folder: onda creme sobre a faixa oliva, que continua no rodapé */
-.fim__onda {
+/* ============ Camada de vida (decorativa) ============
+   Galho, estrada, vegetação, folhas e Pirenópolis: alt="" + aria-hidden, sem eventos e sem
+   animação. Nunca cobrem texto, botões, preço, carro nem fotos; o que sangra pra fora da
+   tela é cortado pelo próprio container (overflow-x: clip), sem rolagem lateral. */
+.vida,
+.vegetacao {
+  pointer-events: none;
+  user-select: none;
+}
+
+#historia,
+#carrao,
+#ficha {
+  position: relative;
+  overflow-x: clip;
+}
+
+.historia__conteudo,
+.carrao__conteudo,
+.corrida {
+  position: relative;
+  z-index: 1;
+}
+
+/* Vegetação: divisória orgânica, tiles repetidos (os pares espelhados emendam sem costura) */
+.vegetacao {
+  --veg-h: clamp(3.75rem, 2.4rem + 5vw, 8.125rem); /* 60px no celular · ~106px em 1366 · 130px em 1920+ */
+  position: relative;
+  z-index: 2;
+  display: flex;
+  height: var(--veg-h);
+  overflow: clip;
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent);
+}
+
+.vegetacao__tile {
+  flex: none;
+  width: auto;
+  max-width: none;
+  height: 100%;
+}
+
+.vegetacao__tile:nth-child(even) {
+  transform: scaleX(-1);
+}
+
+.vegetacao__tile + .vegetacao__tile {
+  margin-left: -1px; /* sem fresta de subpixel na emenda */
+}
+
+/* #historia: estrada + vegetação fecham a seção (a vegetação é a divisa com o #carrao) */
+#historia {
+  padding-bottom: 0;
+}
+
+.vegetacao--historia {
+  margin: calc(-0.5 * var(--veg-h)) calc(-1 * var(--gutter)) 0;
+}
+
+/* celular: a estrada é uma faixa larga logo abaixo do bloco, mostrando a curva */
+.vida-estrada {
+  display: block;
+  width: calc(100% + 2 * var(--gutter));
+  max-width: none;
+  height: 11.25rem;
+  margin: 1.25rem calc(-1 * var(--gutter)) 0;
+  object-fit: cover;
+  object-position: 62% 78%;
+}
+
+/* Galhos: só no desktop, no espaço livre ao lado do conteúdo (a ponta entra pela borda da
+   tela e termina antes da coluna de texto). Em 1366 aparece a ponta; em 1920+ quase inteiro. */
+.vida-galho {
+  display: none;
+}
+
+/* Folhas soltas perto dos h2 (estáticas) */
+.vida-folha {
+  position: absolute;
+  z-index: 3;
+  width: var(--folha, 2.75rem);
+  height: auto;
+}
+
+.historia__titulo {
+  position: relative;
+}
+
+.vida-folha--historia {
+  --folha: 2.4rem;
+  left: 6.2rem;
+  bottom: 0;
+  rotate: -16deg;
+}
+
+.vida-folha--carrao {
+  --folha: 3.25rem;
+  left: -1.1rem;
+  top: -1.4rem;
+  rotate: 28deg;
+}
+
+.vida-folha--ficha {
+  --folha: 2.9rem;
+  right: -0.9rem;
+  top: -1.3rem;
+  rotate: -32deg;
+}
+
+/* celular: folhas menores, sem encostar nas etiquetas */
+@media (max-width: 39.999rem) {
+  .vida-folha--carrao,
+  .vida-folha--ficha {
+    --folha: 2.3rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  #historia,
+  #carrao {
+    --galho-w: clamp(22.5rem, 12rem + 14vw, 30rem);
+    --galho-livre: max(var(--gutter), (100% - 72rem) / 2); /* margem livre ao lado do conteúdo */
+  }
+  .vida-galho {
+    display: block;
+    position: absolute;
+    z-index: 0;
+    width: var(--galho-w);
+    height: auto;
+  }
+  .vida-galho--historia {
+    top: -0.5rem;
+    left: calc(var(--galho-livre) - var(--galho-w) - 0.75rem);
+  }
+  /* cópia espelhada sobre o creme, à direita do card verde */
+  .vida-galho--carrao {
+    top: 0;
+    right: calc(var(--galho-livre) - var(--galho-w) - 0.75rem);
+    transform: scaleX(-1);
+  }
+  /* estrada ancorada na borda direita, atrás do cartão e do cartoon; o corte reto da
+     direita fica fora da tela e a base recortada some atrás da vegetação */
+  .vida-estrada {
+    position: absolute;
+    z-index: 0;
+    right: -4rem;
+    bottom: calc(0.45 * clamp(3.75rem, 2.4rem + 5vw, 8.125rem));
+    width: clamp(36rem, 46vw, 42rem); /* altura ≤ a do #historia: não sobe na faixa nem no hero */
+    height: auto;
+    margin: 0;
+  }
+  .vegetacao--historia {
+    margin-top: clamp(1rem, 0.5rem + 1vw, 1.75rem);
+  }
+}
+
+/* ============ Rodapé: Pirenópolis ao fundo, vegetação em cima, faixa oliva na base ============ */
+.rodape {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-x: clip;
+  text-align: center;
+  font-size: var(--fs-pequeno);
+}
+
+.rodape > * {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+/* a vegetação sobe sobre o creme do #fim e encosta só a base na cena */
+.vegetacao--rodape {
+  align-self: start;
+  margin-top: calc(-0.8 * var(--veg-h)); /* só 20% da vegetação encosta na cena */
+}
+
+.rodape__cena {
   display: block;
   width: 100%;
-  height: clamp(2rem, 1.4rem + 3vw, 4rem);
-  margin-top: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
-  margin-bottom: -1px; /* sem fresta entre a onda e o rodapé */
+  height: clamp(13.75rem, 26vw, 28rem); /* 220px no celular · ~355px em 1366 */
+  object-fit: cover;
+  object-position: 50% 38%; /* igreja inteira acima da faixa e os dois ipês nos cantos de cima */
+}
+
+/* faixa verde-oliva ondulada na base da cena (a base da arte é clara: a faixa é obrigatória) */
+.rodape__faixa {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  color: var(--branco); /* 8.83:1 no verde-oliva */
+}
+
+.rodape__onda {
+  display: block;
+  width: 100%;
+  height: clamp(1.25rem, 0.8rem + 1.8vw, 2.75rem);
+  margin-bottom: -1px; /* sem fresta entre a onda e a faixa */
   fill: var(--verde-oliva);
 }
 
-.rodape {
+.rodape__faixa p {
   background: var(--verde-oliva);
-  color: var(--branco); /* 8.83:1 */
-  padding: 0.25rem var(--gutter) 1.25rem;
-  text-align: center;
-  font-size: var(--fs-pequeno);
+  padding: 0.15rem var(--gutter) 1rem;
 }
 
 .rodape__dominio {

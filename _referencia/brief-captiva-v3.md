@@ -41,6 +41,8 @@ Quem escaneou o QR já está curioso. O site não precisa convencer do zero: pre
 - **#fim** (~40/60): ficha técnica (8 itens) · "Começo da sua." em cena (preço, botão "Quero ver ela de perto", Águas Claras, aviso de ligação); embaixo os 3 selos de condição + QR (só desktop) → rodapé.
 Tudo o que estava no site continua lá (conferido por script); o que não cabe na primeira olhada fica em `<details>` nativo, que funciona sem JS.
 
+**Camada de vida** (30/11/2026, autorizada pelo dono): decoração do Cerrado sem texto nem informação — galho, estrada, vegetação e folhas em volta do #historia/#carrao/#ficha, e o rodapé vira uma cena de Pirenópolis com a faixa verde-oliva na base. Nunca cobre conteúdo; não são cartoons novos do carro.
+
 **Fora da v1** (vai para o Estacionamento): smooth scroll, pinning, cenas encadeadas, novos cartoons, versão em outro idioma, analytics.
 
 ## 4. Dados que precisam estar no site
@@ -52,6 +54,7 @@ Tudo o que estava no site continua lá (conferido por script); o que não cabe n
 - Motor/câmbio (confirmados pelo CRLV): **2.4 Ecotec 16V, 185 cv / 2400 cc, gasolina · automático de 6 marchas com modo manual (+/−) · tração dianteira**
 - Porta-malas **821 L** · tanque **73 L** · **5 lugares**
 - Itens: ar-condicionado, piloto automático, computador de bordo, freio de mão elétrico, engate, câmera de ré, bancos de couro com aquecimento nos dois dianteiros, ajuste lombar no banco do motorista, rádio original de fábrica
+- Segurança (fonte: manual do proprietário, seção 7 e p. 6-66): **ABS, airbags frontais, laterais e de cortina, controle de tração e de estabilidade** — linha "Segurança" na ficha técnica
 - Botão ECO (do lado da alavanca) — fonte: manual do proprietário, p. 6-54: troca de marcha antecipada, acelerador menos sensível, marcha lenta 625 ± 25 rpm; **sem número de consumo**
 - **NÃO tem sensor de estacionamento**
 - Consumo real: **cidade 7,2 km/l · estrada 9,7 km/l**

@@ -52,10 +52,19 @@ Referência: `_referencia/EuQueroEhAssim.png`. As três últimas seções são f
 ### Decisões do fim (#fim)
 - Classes com prefixo `fim__` / `local` / `rodape` (`bilhete` e `combinado` foram pro card "Transparência sempre" do #ficha). Fechamento em cena: `.fim__banner` (carro-no-morro) com etiqueta + h2 "Começo da sua." no céu e `.fim__painel` colado embaixo: visor **verde-escuro** "R$ 40.000 / negociável · só à vista", botão grande "Quero ver ela de perto", pino "Águas Claras, Brasília/DF" e o aviso de ligação (visor ao lado do botão a partir de 40rem). Nada cobre a Captiva, as pessoas, a Torre nem a cidade. Abaixo do par: 3 `.fim__selo` numa linha (empilhados < 30rem) + QR com legenda.
 - QR (`img/qr-whatsapp.svg`) gerado uma vez com segno (nível M, azul-marinho sobre branco, margem de 4 módulos) e verificado decodificando para a URL exata (também recortado da tela a 1x). Exibido a 176px (11rem), só no desktop (≥ 52rem); no celular fica `display:none` e não é baixado. Mudou a URL, regenera e verifica de novo.
-- O site fecha com a onda verde-oliva do folder (`.fim__onda`) emendada no `<footer class="rodape">`, que fica fora do `<main>`.
+- O site fecha no `<footer class="rodape">` (fora do `<main>`): cena de Pirenópolis com a vegetação em cima e a onda verde-oliva do folder (`.rodape__onda`) virando a faixa do texto na base. A `.fim__onda` saiu.
 
 ### Ritmo visual (sessão B)
-- Fundos: #historia creme · #carrao e #fotos `.bloco-verde` (oliva-escuro contido) · #alcoolatra `--creme-quente` · #ficha creme · #fim creme + banner.
+- Fundos: #historia creme · #carrao e #fotos `.bloco-verde` (oliva-escuro contido) · #alcoolatra `--creme-quente` · #ficha creme · #fim creme + banner · rodapé = cena de Pirenópolis.
+
+### Camada de vida (decorativa)
+- Artes em `img/vida/` (originais em `img/_vida-originais/`, fora do git): `galho-{500,900}`, `estrada-{900,1536}`, `vegetacao-{1100,2172}`, `folha-{1..5}` (alfa < 40 zerado nas recortadas), `pirenopolis-{960,1920}` (sem alfa, q78). Sem marca d'água. `srcset`/`sizes` fazem cada tela baixar só o que exibe: ~630 KB de decoração em 1366/1920, ~400 KB no celular.
+- Toda decoração: `alt=""` + `aria-hidden="true"`, `loading="lazy"`, `decoding="async"`, width/height, `pointer-events: none`, sem animação. Nunca cobre texto, botão, preço, carro ou foto (conferido por script com `elementFromPoint`). Containers com `overflow-x: clip`.
+- Galho: só ≥ 64rem, na margem livre ao lado do conteúdo (ponta entrando pela borda esquerda do #historia; cópia `scaleX(-1)` à direita do card do #carrao). Em 1366 aparece só a ponta; em 1920+ quase inteiro. Celular: oculto.
+- Estrada: desktop atrás do cartão "O que ela já viveu" e do cartoon, sangrando pela direita (corte reto fora da tela, base sob a vegetação), largura ≤ 42rem pra não subir na faixa/hero; celular: faixa de 180px abaixo do bloco.
+- Vegetação (`.vegetacao`, 4 tiles, pares espelhados): divisa #historia → #carrao e topo do rodapé; 60px no celular, ~106px em 1366, 130px em 1920+.
+- Folhas (estáticas): junto ao coração do h2 do #historia e nos cantos do card do #carrao (topo esquerdo) e do bloco do #ficha (topo direito).
+- Rodapé: `pirenopolis` em `object-fit: cover` (220px no celular, `26vw` até 28rem no desktop), `object-position` 50% 38% pra igreja ficar inteira acima da faixa; texto branco na faixa oliva (8.83:1).
 - `.cartao` = cabeçalho verde-oliva (ícone + h3 branco) + corpo `--creme-claro`. Usado em "Consumo (média real)", "Tanque cheio", ECO, arrefecimento, "Manutenção por ano" e "Transparência sempre" (`.cartao--claro`: cabeçalho `--verde-claro` com texto oliva-escuro). Os cards do #carrao continuam `.card` (ícone no círculo; abaixo de 40rem viram horizontais compactos, ícone à esquerda — a lista de cards caiu 38% em 412px). `.bloco` = card principal de cada par (creme claro, borda oliva).
 
 ## Dados oficiais (não alterar, não completar)
@@ -66,6 +75,7 @@ Referência: `_referencia/EuQueroEhAssim.png`. As três últimas seções são f
 - Motor/câmbio (confirmados pelo CRLV): **2.4 Ecotec 16V, 185 cv / 2400 cc, gasolina · automático de 6 marchas com modo manual (+/−) · tração dianteira**
 - Porta-malas **821 L** · tanque **73 L** · **5 lugares**
 - Itens: ar-condicionado, piloto automático, computador de bordo, freio de mão elétrico, engate, câmera de ré, bancos de couro com aquecimento nos dois dianteiros, ajuste lombar no banco do motorista, rádio original de fábrica
+- Segurança (fonte: manual do proprietário, seção 7 e p. 6-66): **ABS, airbags frontais, laterais e de cortina, controle de tração e de estabilidade** — linha "Segurança" na ficha técnica
 - Botão ECO (do lado da alavanca) — fonte: manual do proprietário, p. 6-54: troca de marcha antecipada, acelerador menos sensível, marcha lenta 625 ± 25 rpm; **sem número de consumo**
 - **NÃO tem sensor de estacionamento** (nunca dizer que tem)
 - Consumo real: **cidade 7,2 km/l · estrada 9,7 km/l**
@@ -141,7 +151,7 @@ Mensagem: "Oi, Marcus! Vi o site da Captiva e quero saber mais sobre ela (inclus
 ## Imagens
 - AVIF/WebP (com fallback quando fizer sentido).
 - `loading="lazy"` em tudo abaixo da dobra; `alt` em todas.
-- Originais pesados ficam em `img/cartoon/_originais/` (fora do git).
+- Originais pesados ficam em `img/cartoon/_originais/` e `img/_vida-originais/` (fora do git).
 
 ## Processo
 - **Uma seção por sessão.** Só começa a próxima depois de validar a atual no celular.
