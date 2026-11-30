@@ -875,10 +875,39 @@ html {
   color: var(--verde-oliva); /* 8.6:1 no creme claro */
 }
 
+/* Cartoon na estrada: fora do fluxo, apoiado no asfalto largo perto de quem olha, espelhado
+   (vindo em nossa direção). Posição calculada nas coordenadas da arte da estrada:
+   roda dianteira em x 74,5–76 % / y 80–84 % da arte; largura = 26 % da estrada.
+   Celular (< 40rem): estrada = faixa de 180px em 100vw (cover, 62% 78%); 40–64rem: oculto. */
 .historia__cartoon {
+  position: absolute;
+  z-index: 1;
+  width: 26vw;
+  left: 63.52vw;
+  bottom: calc(0.5 * clamp(3.75rem, 2.4rem + 5vw, 8.125rem) + 2.475rem - 1.333vw);
+  scale: -1 1; /* "scale" (e não transform) pra não brigar com o .reveal */
+}
+
+.historia__cartoon img {
   position: relative;
-  justify-self: center;
-  width: min(100%, 17rem);
+}
+
+/* sombra de contato: elipse escura e achatada sob as rodas */
+.historia__cartoon::before {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -5%;
+  height: 22%;
+  rotate: -4deg;
+  background: radial-gradient(closest-side, rgb(4 15 28 / 0.75), rgb(4 15 28 / 0.4) 55%, transparent);
+}
+
+@media (min-width: 40rem) and (max-width: 63.999rem) {
+  .historia__cartoon {
+    display: none;
+  }
 }
 
 /* rabiscos amarelos (decorativos) de "brilho" em volta da carinha */
@@ -905,9 +934,6 @@ html {
   .historia__conteudo {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.95fr) minmax(0, 0.8fr);
     column-gap: clamp(1rem, 0.5rem + 1.2vw, 1.75rem);
-  }
-  .historia__cartoon {
-    margin-left: -1.5rem; /* encosta no cartão, como na referência */
   }
 }
 
@@ -2297,7 +2323,7 @@ html.sem-rolagem {
 /* ============ 6. #fim (K: ficha técnica ~40% + fechamento ~60%) ============ */
 #fim {
   overflow: hidden;
-  padding: var(--pad-secao) 0 calc(var(--pad-secao) + clamp(3rem, 1.9rem + 4vw, 6.5rem)); /* folga pra vegetação do rodapé, que sobe sobre o creme */
+  padding: var(--pad-secao) 0;
 }
 
 .fim__conteudo {
@@ -2507,11 +2533,17 @@ html.sem-rolagem {
   overflow-x: clip;
 }
 
-.historia__conteudo,
 .carrao__conteudo,
 .corrida {
   position: relative;
   z-index: 1;
+}
+
+/* #historia é um contexto de empilhamento: estrada e galho (z -1) ficam atrás de todo o conteúdo,
+   o cartoon (z 1) fica na frente da estrada e a vegetação (z 2) na frente de tudo */
+#historia {
+  --estrada-w: clamp(36rem, 46vw, 42rem);
+  isolation: isolate;
 }
 
 /* Vegetação: divisória orgânica, tiles repetidos (os pares espelhados emendam sem costura) */
@@ -2622,6 +2654,7 @@ html.sem-rolagem {
     height: auto;
   }
   .vida-galho--historia {
+    z-index: -1;
     top: -0.5rem;
     left: calc(var(--galho-livre) - var(--galho-w) - 0.75rem);
   }
@@ -2635,15 +2668,20 @@ html.sem-rolagem {
      direita fica fora da tela e a base recortada some atrás da vegetação */
   .vida-estrada {
     position: absolute;
-    z-index: 0;
+    z-index: -1;
     right: -4rem;
     bottom: calc(0.45 * clamp(3.75rem, 2.4rem + 5vw, 8.125rem));
-    width: clamp(36rem, 46vw, 42rem); /* altura ≤ a do #historia: não sobe na faixa nem no hero */
+    width: var(--estrada-w); /* ≤ 42rem: altura ≤ a do #historia, não sobe na faixa nem no hero */
     height: auto;
     margin: 0;
   }
   .vegetacao--historia {
     margin-top: clamp(1rem, 0.5rem + 1vw, 1.75rem);
+  }
+  .historia__cartoon {
+    width: calc(0.26 * var(--estrada-w));
+    left: calc(100% + 4rem - 0.3798 * var(--estrada-w));
+    bottom: calc(0.45 * clamp(3.75rem, 2.4rem + 5vw, 8.125rem) + 0.10667 * var(--estrada-w));
   }
 }
 
@@ -2661,10 +2699,13 @@ html.sem-rolagem {
   grid-row: 1;
 }
 
-/* a vegetação sobe sobre o creme do #fim e encosta só a base na cena */
+/* vegetação em primeiro plano da praça: nasce da faixa oliva (a onda passa por cima da base)
+   e deixa um vão no centro, pra não cobrir a igreja */
 .vegetacao--rodape {
-  align-self: start;
-  margin-top: calc(-0.8 * var(--veg-h)); /* só 20% da vegetação encosta na cena */
+  z-index: 0; /* a onda (z 1) passa na frente da base */
+  margin-bottom: calc(-0.62 * clamp(1.25rem, 0.8rem + 1.8vw, 2.75rem));
+  -webkit-mask-image: linear-gradient(to right, #000 28%, transparent 37% 63%, #000 72%);
+  mask-image: linear-gradient(to right, #000 28%, transparent 37% 63%, #000 72%);
 }
 
 .rodape__cena {
@@ -2673,6 +2714,9 @@ html.sem-rolagem {
   height: clamp(13.75rem, 26vw, 28rem); /* 220px no celular · ~355px em 1366 */
   object-fit: cover;
   object-position: 50% 38%; /* igreja inteira acima da faixa e os dois ipês nos cantos de cima */
+  /* o topo da cena se dissolve no creme */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 15%);
+  mask-image: linear-gradient(to bottom, transparent, #000 15%);
 }
 
 /* faixa verde-oliva ondulada na base da cena (a base da arte é clara: a faixa é obrigatória) */
@@ -2684,6 +2728,8 @@ html.sem-rolagem {
 }
 
 .rodape__onda {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: clamp(1.25rem, 0.8rem + 1.8vw, 2.75rem);
