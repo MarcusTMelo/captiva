@@ -164,8 +164,9 @@ Mensagem: "Oi, Marcus! Vi o site da Captiva e quero saber mais sobre ela (inclus
 1. `git push -u origin v3`
 2. Sincroniza a pasta servida (o `--delete` apaga no destino o que saiu do repo):
    ```
-   rsync -a --delete --exclude='.git' --exclude='.gitignore' --exclude='*.md' --exclude='_referencia/' --exclude='_legado/' /home/marcus/Projetos/Captiva-v3/ /opt/captiva-dev/
+   rsync -a --delete --exclude='.git' --exclude='.gitignore' --exclude='*.md' --exclude='_referencia/' --exclude='_legado/' --exclude='_originais/' --exclude='_vida-originais/' /home/marcus/Projetos/Captiva-v3/ /opt/captiva-dev/
    ```
+   (as pastas de originais estão no `.gitignore`, mas existem na pasta de trabalho — por isso também ficam fora do rsync)
 3. Confere com curl: `https://dev.captiva.marcustmelo.com/` responde **200**; `/CLAUDE.md` e `/_referencia/brief-captiva-v3.md` respondem **404**.
    ```
    for p in / /CLAUDE.md /_referencia/brief-captiva-v3.md; do echo "$p $(curl -s -o /dev/null -w '%{http_code}' https://dev.captiva.marcustmelo.com$p)"; done
