@@ -29,6 +29,7 @@ Ordem na página (layout final do dono, Partes 1 e 2): `hero` → faixa de ícon
 ### Decisões do layout novo (barra + hero + faixa de ícones)
 - Barra superior fixa (`.barra`, `--barra: 3.5rem`, máx. 56px) fora do `<main>`: marca em texto (sem logo/marca registrada), âncoras #carrao/#alcoolatra/#fotos/#ficha a partir de 52rem, botão de WhatsApp (só ícone, 44px, no celular; com texto a partir de 64rem). Âncoras: `html { scroll-padding-top: var(--barra) }` + `scroll-margin-top: calc(0.75rem - var(--pad-secao))` nas seções.
 - Hero: cena de Brasília full-bleed com `<picture>` (retrato até 51.99rem). Marca do gerador de IA removida cortando 180px da borda direita das artes originais. O carro nunca fica sob texto. Celular: na cena só o título (céu) e o painel do preço (grama); subtítulo + link vêm logo depois do hero, no creme; a cena sobe só o necessário (`--chao`) pra mostrar o vidro da Torre inteiro. Desktop: título no céu à esquerda (a partir de 75rem desce até logo abaixo do avião, que fica inteiro), cartão do subtítulo embaixo dele, oferta num painel à direita; enquadramento calculado em `--corte-topo`/`--corte-base`. Barra com fundo creme 100% opaco.
+- Hero no desktop (≥ 52rem): altura `max(35rem, 43.6vw + 4.5rem)` = base do carro (82% da arte, menos o corte do topo de 5.37vw) + sobreposição da faixa (2rem) + onda (2.5rem). A Captiva fica inteira acima da faixa de 1280 a 2560px (conferido por script: 40px de folga, nada cruza o carro).
 - Faixa de ícones (`ul.destaques`) entre o hero e o #carrao — não é seção. 4×2 no celular, 8 colunas a partir de 52rem.
 
 ### Decisões da galeria (#fotos)
@@ -40,7 +41,7 @@ Ordem na página (layout final do dono, Partes 1 e 2): `hero` → faixa de ícon
 Referência: `_referencia/EuQueroEhAssim.png`. As três últimas seções são faixas com **dois blocos lado a lado a partir de 64rem** (`.par`; empilhados abaixo disso). Padding compacto como #historia/#carrao/#fotos.
 - **I · #alcoolatra** (`.par--60`): `.bloco.alcool` (card creme com borda oliva) = cabeçalho (bomba no círculo **amarelo** — exceção pedida pelo dono, traço azul-marinho — + etiqueta + h2 menor), imagem paisagem à esquerda (no celular abre o card), abertura + "De onde vem a sede?…" à direita; `details` "Ver o lado alcoólatra completo" com os cartões "Tanque cheio" e "Ela até faz regime.". Ao lado, `aside.cartao.consumo` "Consumo (média real)": visores Cidade/Estrada com ícones de prédio e estrada, as duas legendas e a nota do dono. O link do hero aponta pra `#alcoolatra`.
 - **J · #ficha** (`.par--60`): `.bloco.corrida` = chave + "Manutenção e histórico" + h2 "Mimada, e com nota fiscal." menor; 6 itens com ícone (`ul.itens`, 3×2 em todas as larguras; `&shy;` em "Arrefeci­mento" e "licencia­mento" pro 320px), só dados reais; `details` "Ver ficha corrida completa" com tudo o que havia (abertura R$ 15 mil, arrefecimento, Manutenção por ano, selos IPVA/licenciamento, skincare, Marcas de uso com polaroids). Ao lado, `aside.cartao.cartao--claro.transparencia` "Transparência sempre" (cabeçalho `--verde-claro`, aperto de mão): bilhete do dono + `details` "Ver o combinado".
-- **K · #fim** (`.par--40`, altura igualada): `aside.ficha` (ficha técnica, card `--oliva-escuro`, 8 itens) + `.fim__banner`; embaixo `.fim__base` = 3 selos numa linha + QR com legenda (só ≥ 52rem).
+- **K · #fim** (`.par--40`): `aside.ficha` (ficha técnica, card `--oliva-escuro`, 8 itens, altura natural no topo — não estica) + `.fim__banner` (no par, a imagem vira 19:10 com `object-fit: cover`, mostrando só y 20–90 % da arte: tampa aberta, pessoas, Torre e rodas inteiras); embaixo `.fim__base` = 3 selos numa linha + QR com legenda (só ≥ 52rem).
 - `details.mais` = "Ver … completo" nativo (funciona sem JS); setinha desenhada em CSS, sem texto. Não colocar `.reveal` dentro de `details`.
 
 ### Decisões da ficha corrida (#ficha)
@@ -55,7 +56,7 @@ Referência: `_referencia/EuQueroEhAssim.png`. As três últimas seções são f
 
 ### Ritmo visual (sessão B)
 - Fundos: #historia creme · #carrao e #fotos `.bloco-verde` (oliva-escuro contido) · #alcoolatra `--creme-quente` · #ficha creme · #fim creme + banner.
-- `.cartao` = cabeçalho verde-oliva (ícone + h3 branco) + corpo `--creme-claro`. Usado em "Consumo (média real)", "Tanque cheio", ECO, arrefecimento, "Manutenção por ano" e "Transparência sempre" (`.cartao--claro`: cabeçalho `--verde-claro` com texto oliva-escuro). Os cards do #carrao continuam `.card` (ícone no círculo). `.bloco` = card principal de cada par (creme claro, borda oliva).
+- `.cartao` = cabeçalho verde-oliva (ícone + h3 branco) + corpo `--creme-claro`. Usado em "Consumo (média real)", "Tanque cheio", ECO, arrefecimento, "Manutenção por ano" e "Transparência sempre" (`.cartao--claro`: cabeçalho `--verde-claro` com texto oliva-escuro). Os cards do #carrao continuam `.card` (ícone no círculo; abaixo de 40rem viram horizontais compactos, ícone à esquerda — a lista de cards caiu 38% em 412px). `.bloco` = card principal de cada par (creme claro, borda oliva).
 
 ## Dados oficiais (não alterar, não completar)
 - Preço: **R$ 40.000, negociável**
@@ -112,6 +113,9 @@ Mensagem: "Oi, Marcus! Vi o site da Captiva e quero saber mais sobre ela (inclus
 
 - **Todo botão de WhatsApp do site usa exatamente esta URL, sem variação** (nem no texto, nem nos parâmetros).
 - **Contato só por WhatsApp; o dono não atende ligação de número desconhecido; o número não aparece escrito no site** (só dentro da URL do `wa.me` e do QR).
+
+## Favicon
+- `img/favicon.svg` (gota de gasolina verde-oliva, contorno branco, sorrisinho — nada de logo de marca) + `img/favicon-32.png` (transparente) + `img/apple-touch-icon.png` (180×180, fundo creme), PNGs renderizados a partir do SVG.
 
 ## Stack
 - HTML + CSS + JS puro (`index.html`, `style.css`, `script.js`, `fotos.json`). Mobile first.

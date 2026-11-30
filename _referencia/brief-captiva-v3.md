@@ -116,4 +116,4 @@ CLAUDE.md   (cópia resumida deste brief para o Claude Code)
 
 ## 8. Estacionamento (Lots-o'-Parking 🅿️)
 
-- Favicon: hoje o navegador pede `/favicon.ico` e recebe 404 (único erro no console). Avaliar um ícone simples depois da v1 no ar.
+- ~~Favicon~~ — feito em 30/11/2026: gota de gasolina verde-oliva sorridente (`img/favicon.svg` + PNGs 32 e 180).

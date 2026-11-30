@@ -511,8 +511,10 @@ html {
     --chao: 0px;
     --fs-h1: clamp(2.4rem, 0.5rem + 4.4vw, 5rem);
     --pad-topo: clamp(1rem, 0.5rem + 1vw, 1.75rem);
-    /* Hero compacto: 560–640px, não tela cheia */
-    --hero-h: clamp(35rem, 47vw, 40rem);
+    /* Altura: a base do carro (82% da arte = 48.97vw, menos o corte do topo de 5.37vw)
+       + folga pra sobreposição da faixa (2rem) e da onda (2.5rem). Assim a Captiva fica
+       inteira acima da faixa de 1280 a 2560px; mínimo de 560px nas telas médias. */
+    --hero-h: max(35rem, calc(43.6vw + 4.5rem));
     grid-template-rows: var(--hero-h);
     /* Enquadramento: com a cena mais alta que o hero (altura = 59.72vw), corta do topo
        só até 9% da arte (o avião começa em 10%) e o resto sai de baixo (grama). */
@@ -1050,6 +1052,45 @@ html {
   margin-bottom: 0.4rem;
 }
 
+/* Celular: card horizontal compacto (ícone no círculo à esquerda, título + texto à direita) */
+@media (max-width: 39.999rem) {
+  .carrao__cards {
+    gap: 0.45rem;
+  }
+  .card {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    column-gap: 0.6rem;
+    row-gap: 0.1rem;
+    padding: 0.55rem 0.75rem 0.6rem 0.6rem;
+    text-align: left;
+  }
+  .card__icone {
+    grid-row: 1 / span 3;
+    width: 2rem;
+    height: 2rem;
+  }
+  .card > :not(.card__icone) {
+    grid-column: 2;
+  }
+  .card h3 {
+    font-size: 0.95rem;
+  }
+  .card p {
+    font-size: 0.84rem;
+    line-height: 1.32;
+  }
+  .card__mais {
+    justify-items: start;
+  }
+  .card__mais summary {
+    min-height: 2.25rem; /* 36px: acima do alvo mínimo de toque (24px) */
+    margin-top: 0.25rem;
+    padding: 0.15rem 0.8rem;
+    font-size: 0.8rem;
+  }
+}
+
 @media (min-width: 40rem) {
   .carrao__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -1142,10 +1183,9 @@ html {
 }
 
 /* Ficha técnica: card verde-escuro, rótulos amarelos (7.93:1), valores brancos (12.11:1).
-   No par do fim, estica até a altura do banner e as linhas dividem a sobra. */
+   Altura natural: no par do fim fica no topo, sem esticar até o banner. */
 .ficha {
-  display: flex;
-  flex-direction: column;
+  align-self: start;
   background: var(--oliva-escuro);
   color: var(--branco);
   border-radius: 1.25rem;
@@ -1165,11 +1205,9 @@ html {
 
 /* Uma grade só pro <dl> inteiro: a coluna de rótulos tem a largura do maior rótulo */
 .ficha dl {
-  flex: 1;
   margin: 0;
   display: grid;
   grid-template-columns: auto 1fr;
-  align-content: stretch;
   column-gap: 1rem;
 }
 
@@ -1179,8 +1217,6 @@ html {
 
 .ficha dt,
 .ficha dd {
-  display: flex;
-  align-items: center;
   padding: 0.55rem 0;
   border-top: 1px solid rgb(255 255 255 / 0.22);
 }
@@ -1226,7 +1262,14 @@ html {
 
 @media (min-width: 64rem) {
   .par--60 { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-  .par--40 { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: stretch; }
+  .par--40 { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  /* banner do fim mais baixo ao lado da ficha: corta céu (já sob o título) e o chão de pedras.
+     Fica da arte só y 20–90 %: tampa aberta (33 %), Torre (42 %), pessoas e rodas (87 %) inteiras */
+  .par--40 .fim__img {
+    aspect-ratio: 19 / 10;
+    object-fit: cover;
+    object-position: 50% 67%;
+  }
 }
 
 /* Bloco creme com borda oliva: o "card principal" de cada par */
