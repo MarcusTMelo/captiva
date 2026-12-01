@@ -97,6 +97,15 @@ Referência: `_referencia/EuQueroEhAssim.png`. As três últimas seções são f
 - **Regra de copy do dono:** não mencionar multas nem alienação fiduciária; o histórico de aquecimento de 2025 aparece só como "arrefecimento renovado em 2026" (resolvido, confirmado pelo dono); detalhes contados pessoalmente na visita.
 - Notas fiscais, CRLV, CPF, endereço e placa **nunca** entram no site nem no repo (nem valores por manutenção nem nomes de oficinas).
 
+## Acabamento (legibilidade e respiro) — direção visual congelada
+- Nada de ilustração, personagem ou decoração nova; ajustes só de tipografia, espaçamento e legibilidade.
+- Texto corrido: `--fs-base` 16px no celular → 17px no desktop, `line-height` 1.55. Texto de card: `--fs-card` ≥ 15px. Rótulos secundários: `--fs-rotulo` / `--fs-pequeno` ≥ 13px (inclusive rótulos do visor e da faixa de ícones). Contraste AA em tudo (menor 7.65:1; os títulos-adesivo valem contra o próprio contorno branco, 19.26:1).
+- Respiro entre seções: cada seção tem `--pad-secao: clamp(1.75rem, 3.5vw, 3.5rem)` em cima e embaixo → 56–112px entre duas seções. Espaço interno dos cards: `--pad-card` (16–24px).
+- Faixa de ícones: abaixo de 30rem vira 2 colunas × 4 linhas (ícone à esquerda), porque com rótulos de 13px "Ar‑condicionado" não cabe em 4 colunas.
+- #carrao: cards em 3×2 em todo o desktop (≥ 64rem). Com 15px, 6 colunas teriam 168px e até 10 linhas, e o conteúdo é limitado a 72rem, então isso vale até em 1920/2560. Celular: cards horizontais (texto agora em 15px).
+- #ficha: itens com ícone de 40px, título 16px negrito, subtítulo 14px; 2×3 no celular, 3×2 a partir de 40rem; o `&shy;` só age abaixo de 26rem. "Transparência sempre" estica até a altura do bloco (texto no topo); com a ficha completa aberta volta à altura natural (`:has()`).
+- Rodapé: cena 30% mais alta (`clamp(17.875rem, 33.8vw, 36.4rem)`); um galho `galho-500/900` espelhado entra pela borda direita e avança um pouco sobre o #fim (fica no respiro, longe dos selos e do QR); botão pequeno "Falar no WhatsApp" (`.rodape__whatsapp`, creme com texto oliva-escuro, 10.49:1) ao lado do texto, com a URL única.
+
 ## Direção visual e paleta
 **O site é o folder ganhando vida:** carro sempre dentro de cena ilustrada, título adesivo em Lilita One, creme + azul-marinho + verde-oliva, rabiscos à mão, faixa ondulada.
 

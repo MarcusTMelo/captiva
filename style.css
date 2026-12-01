@@ -33,13 +33,16 @@
   --fonte: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --fonte-titulo: "Lilita One", system-ui, sans-serif;
   --fonte-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --fs-pequeno: clamp(0.8rem, 0.76rem + 0.2vw, 0.9rem);
-  --fs-base: clamp(1rem, 0.95rem + 0.25vw, 1.1rem);
+  --fs-pequeno: clamp(0.8125rem, 0.78rem + 0.2vw, 0.9rem); /* ≥ 13px */
+  --fs-base: clamp(1rem, 0.94rem + 0.3vw, 1.0625rem); /* texto corrido: 16px no celular → 17px no desktop */
+  --fs-card: max(0.9375rem, min(0.92rem + 0.15vw, 1rem)); /* texto de card: ≥ 15px */
+  --fs-rotulo: 0.8125rem;                          /* rótulos secundários: ≥ 13px */
   --fs-h1: clamp(2rem, 10.5vw, 4.5rem);
   --fs-preco: clamp(2.2rem, 1.8rem + 2vw, 3.2rem);
 
   --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
   --raio: 0.75rem;
+  --pad-card: clamp(1rem, 0.75rem + 1vw, 1.5rem);  /* espaço interno padrão dos cards */
   --barra: 3.5rem;                                 /* altura da barra superior (máx. 56px) */
   --pad-secao: clamp(2.5rem, 2rem + 3vw, 5rem);    /* respiro vertical das seções 2–6 */
 }
@@ -72,7 +75,7 @@ body {
   color: var(--azul-marinho);
   font-family: var(--fonte);
   font-size: var(--fs-base);
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -134,7 +137,7 @@ html {
 }
 
 .barra__versao {
-  font-size: 0.72rem;
+  font-size: var(--fs-rotulo);
   font-weight: 600;
   color: var(--verde-oliva);
   white-space: nowrap;
@@ -342,7 +345,7 @@ html {
   margin-inline: auto;
   padding: 1.1rem var(--gutter) 0;
   text-align: center;
-  line-height: 1.45;
+  line-height: 1.55;
 }
 
 .hero__sub {
@@ -377,7 +380,7 @@ html {
 }
 
 .visor__rotulo {
-  font-size: 0.72rem;
+  font-size: var(--fs-rotulo);
   font-weight: 700;
   letter-spacing: 0.25em;
   text-transform: uppercase;
@@ -562,7 +565,7 @@ html {
     margin: 0;
     padding: 0.65rem 1rem 0.7rem;
     text-align: left;
-    line-height: 1.4;
+    line-height: 1.5;
     border-radius: 1rem;
     background: rgb(249 237 222 / 0.94);
     box-shadow: 0 4px 14px rgb(4 15 28 / 0.18);
@@ -656,7 +659,7 @@ html {
 }
 
 .destaque strong {
-  font-size: clamp(0.78rem, 0.62rem + 0.75vw, 1rem);
+  font-size: clamp(0.8125rem, 0.62rem + 0.75vw, 1rem);
   font-weight: 800;
   color: var(--branco);
   overflow-wrap: break-word;
@@ -664,27 +667,41 @@ html {
 
 .destaque .destaque__longo {
   white-space: nowrap; /* "Ar‑condicionado" (U+2011) nunca quebra no hífen */
-  font-size: clamp(0.7rem, 0.5rem + 0.8vw, 1rem);
 }
 
 .destaque span {
-  font-size: clamp(0.68rem, 0.6rem + 0.35vw, 0.82rem);
+  font-size: clamp(0.8125rem, 0.75rem + 0.2vw, 0.875rem);
   color: var(--creme);
 }
 
-/* 320px: a 4ª coluna vazava 5px; "Ar‑condicionado" e as legendas encolhem um pouco */
-@media (max-width: 22.5rem) {
+/* Celular estreito: com rótulos de 13px, 4 colunas não cabem ("Ar‑condicionado" não quebra).
+   Vira 2 colunas × 4 linhas, ícone à esquerda do texto. */
+@media (max-width: 29.999rem) {
   .destaques {
-    padding-inline: 0.2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0.3rem 0.5rem;
   }
   .destaque {
-    padding-inline: 0;
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    align-items: center;
+    column-gap: 0.6rem;
+    padding: 0.6rem 0.35rem;
+    text-align: left;
   }
-  .destaque .destaque__longo {
-    font-size: 0.64rem;
+  .destaque__icone {
+    grid-row: span 2;
+    margin: 0;
   }
-  .destaque span {
-    font-size: 0.64rem;
+  .destaque:not(:nth-child(4n + 1)) {
+    border-left: 0;
+  }
+  .destaque:nth-child(even) {
+    border-left: 1px solid rgb(249 237 222 / 0.22);
+    padding-left: 0.75rem;
+  }
+  .destaque:nth-child(n + 3) {
+    border-top: 1px solid rgb(249 237 222 / 0.22);
   }
 }
 
@@ -738,7 +755,7 @@ html {
 /* ============ Bloco verde-escuro contido (#carrao, #fotos) ============
    Cantos arredondados, texto claro. creme / oliva-escuro 10.49:1 · branco 12.11:1 */
 .bloco-verde {
-  --pad-bloco: clamp(1.1rem, 0.7rem + 2vw, 2rem);
+  --pad-bloco: max(var(--pad-card), clamp(1.1rem, 0.7rem + 2vw, 2rem));
   background: var(--oliva-escuro);
   color: var(--creme);
   border-radius: 1.5rem;
@@ -762,7 +779,7 @@ html {
 #alcoolatra,
 #ficha,
 #fim {
-  --pad-secao: clamp(1.25rem, 0.9rem + 1.5vw, 2.25rem);
+  --pad-secao: clamp(1.75rem, 3.5vw, 3.5rem); /* entre duas seções: clamp(56px, 7vw, 112px) */
   padding: var(--pad-secao) var(--gutter);
 }
 
@@ -866,7 +883,7 @@ html {
 .historia__lista li {
   padding-left: 1.7rem;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.45;
   /* check verde-oliva (#3C5113) */
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5l4.5 4.5L19.5 6.5' fill='none' stroke='%233C5113' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") left 0.1em / 1.2rem no-repeat;
 }
@@ -1002,8 +1019,8 @@ html {
   display: grid;
   justify-items: center;
   align-content: start;
-  gap: 0.45rem;
-  padding: 1rem 0.9rem 1.1rem;
+  gap: 0.5rem;
+  padding: var(--pad-card) clamp(0.9rem, 0.7rem + 0.6vw, 1.25rem);
   text-align: center;
   background: var(--creme-claro);
   color: var(--azul-marinho); /* 18.64:1 */
@@ -1035,8 +1052,8 @@ html {
 }
 
 .card p {
-  font-size: 0.92rem;
-  line-height: 1.42;
+  font-size: var(--fs-card);
+  line-height: 1.5;
 }
 
 /* "Ver completo": o resto do texto do card num <details> nativo */
@@ -1100,11 +1117,11 @@ html {
     grid-column: 2;
   }
   .card h3 {
-    font-size: 0.95rem;
+    font-size: 1rem;
   }
   .card p {
-    font-size: 0.84rem;
-    line-height: 1.32;
+    font-size: var(--fs-card);
+    line-height: 1.45;
   }
   .card__mais {
     justify-items: start;
@@ -1113,7 +1130,7 @@ html {
     min-height: 2.25rem; /* 36px: acima do alvo mínimo de toque (24px) */
     margin-top: 0.25rem;
     padding: 0.15rem 0.8rem;
-    font-size: 0.8rem;
+    font-size: var(--fs-rotulo);
   }
 }
 
@@ -1134,8 +1151,10 @@ html {
   .carrao__cards { grid-area: cards; }
 }
 
+/* com texto de 15px, 6 colunas ficavam com 168px e até 10 linhas (o conteúdo é limitado a
+   72rem, então isso vale até em 1920/2560): 3×2 em todo o desktop, ~350px por card, 3–4 linhas */
 @media (min-width: 64rem) {
-  .carrao__cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .carrao__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 }
 
 /* Cartão com cabeçalho: faixa verde-oliva (ícone + título branco, 8.83:1) e corpo creme claro.
@@ -1153,7 +1172,7 @@ html {
   align-items: center;
   gap: 0.7rem;
   min-height: 3.25rem;
-  padding: 0.55rem 1.1rem;
+  padding: 0.6rem var(--pad-card);
   background: var(--verde-oliva);
   color: var(--branco);
 }
@@ -1192,7 +1211,7 @@ html {
 
 .cartao > .cartao__corpo {
   margin: 0;
-  padding: 1rem 1.2rem 1.2rem;
+  padding: var(--pad-card);
 }
 
 .cartao--destaque {
@@ -1217,7 +1236,7 @@ html {
   border-radius: 1.25rem;
   border: 3px solid var(--branco);
   box-shadow: 0 10px 28px rgb(4 15 28 / 0.18);
-  padding: 1.25rem 1.4rem 1.4rem;
+  padding: var(--pad-card);
 }
 
 .ficha h3 {
@@ -1266,7 +1285,7 @@ html {
     grid-template-columns: 1fr;
   }
   .ficha dt {
-    font-size: 0.78rem;
+    font-size: var(--fs-rotulo);
     letter-spacing: 0.04em;
     padding-bottom: 0;
   }
@@ -1288,6 +1307,10 @@ html {
 
 @media (min-width: 64rem) {
   .par--60 { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  /* "Transparência sempre" acompanha a altura do bloco de manutenção (o texto fica no topo);
+     com a ficha corrida completa aberta, volta à altura natural pra não virar um card vazio */
+  #ficha .par--60 { align-items: stretch; }
+  #ficha .par--60:has(.corrida__mais[open]) > .transparencia { align-self: start; }
   .par--40 { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   /* banner do fim mais baixo ao lado da ficha: corta céu (já sob o título) e o chão de pedras.
      Fica da arte só y 20–90 %: tampa aberta (33 %), Torre (42 %), pessoas e rodas (87 %) inteiras */
@@ -1307,7 +1330,7 @@ html {
   border: 2px solid var(--verde-oliva);
   border-radius: 1.25rem;
   box-shadow: 0 6px 18px rgb(4 15 28 / 0.08);
-  padding: clamp(0.85rem, 0.6rem + 1.2vw, 1.5rem);
+  padding: var(--pad-card);
 }
 
 /* Cabeçalho do bloco: ícone no círculo + etiqueta + h2 */
@@ -1493,12 +1516,12 @@ html {
 }
 
 .consumo__medida figcaption {
-  font-size: clamp(0.92rem, 0.88rem + 0.2vw, 1rem);
-  line-height: 1.4;
+  font-size: var(--fs-card);
+  line-height: 1.5;
 }
 
 .consumo__nota {
-  font-size: var(--fs-pequeno);
+  font-size: 0.875rem;
   font-style: italic;
 }
 
@@ -2001,32 +2024,41 @@ html.sem-rolagem {
   overflow: hidden; /* polaroids inclinadas não vazam na lateral */
 }
 
-/* 6 itens com ícone: 3×2 em todas as larguras */
+/* 6 itens com ícone: 2×3 no celular, 3×2 a partir de 40rem */
 .itens {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.4rem, 0.3rem + 0.5vw, 0.75rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.6rem, 0.4rem + 0.8vw, 1rem);
+}
+
+@media (min-width: 40rem) {
+  .itens { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* o hífen opcional (&shy;) em "Arrefeci-mento"/"licencia-mento" só é preciso no 320px */
+@media (min-width: 26rem) {
+  .item { hyphens: none; }
 }
 
 .item {
   display: grid;
   justify-items: center;
   align-content: start;
-  gap: 0.1rem;
-  padding: 0.7rem 0.15rem 0.75rem;
+  gap: 0.2rem;
+  padding: 1rem 0.6rem 1.05rem;
   text-align: center;
   background: var(--creme);
-  border-radius: 0.75rem;
+  border-radius: 0.9rem;
   hyphens: manual;
 }
 
 .item__icone {
-  width: 2rem;
-  height: 2rem;
-  margin-bottom: 0.3rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.35rem;
   fill: none;
   stroke: var(--verde-oliva);
   stroke-width: 1.8;
@@ -2035,13 +2067,14 @@ html.sem-rolagem {
 }
 
 .item strong {
-  font-size: clamp(0.78rem, 0.72rem + 0.3vw, 0.95rem);
-  line-height: 1.2;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.25;
   color: var(--verde-oliva); /* 7.65:1 no creme */
 }
 
 .item span {
-  font-size: clamp(0.74rem, 0.7rem + 0.2vw, 0.85rem);
+  font-size: 0.875rem;
   line-height: 1.25;
 }
 
@@ -2191,7 +2224,7 @@ html.sem-rolagem {
 }
 
 .polaroid figcaption {
-  font-size: clamp(0.8rem, 0.76rem + 0.2vw, 0.9rem);
+  font-size: clamp(0.8125rem, 0.78rem + 0.2vw, 0.9rem);
   font-weight: 600;
   line-height: 1.3;
   text-align: center;
@@ -2326,6 +2359,10 @@ html.sem-rolagem {
   padding: var(--pad-secao) 0;
 }
 
+body {
+  --pad-secao-fim: clamp(1.75rem, 3.5vw, 3.5rem); /* mesmo respiro do #fim, pro galho do rodapé */
+}
+
 .fim__conteudo {
   display: grid;
   gap: clamp(1rem, 0.8rem + 1vw, 1.5rem);
@@ -2408,7 +2445,7 @@ html.sem-rolagem {
 }
 
 .fim__aviso {
-  font-size: var(--fs-pequeno);
+  font-size: var(--fs-card);
   text-align: center;
   max-width: 48ch;
   justify-self: center;
@@ -2711,7 +2748,7 @@ html.sem-rolagem {
 .rodape__cena {
   display: block;
   width: 100%;
-  height: clamp(13.75rem, 26vw, 28rem); /* 220px no celular · ~355px em 1366 */
+  height: clamp(17.875rem, 33.8vw, 36.4rem); /* +30%: ~286px no celular · ~462px em 1366 · ~582px em 1920 */
   object-fit: cover;
   object-position: 50% 38%; /* igreja inteira acima da faixa e os dois ipês nos cantos de cima */
   /* o topo da cena se dissolve no creme */
@@ -2737,9 +2774,55 @@ html.sem-rolagem {
   fill: var(--verde-oliva);
 }
 
-.rodape__faixa p {
+/* texto + CTA pequeno na mesma linha da faixa (empilham no celular) */
+.rodape__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 1.25rem;
   background: var(--verde-oliva);
-  padding: 0.15rem var(--gutter) 1rem;
+  padding: 0.25rem var(--gutter) 1.1rem;
+}
+
+.rodape__whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem; /* 36px: alvo de toque confortável, sem competir com a cena */
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: var(--creme);
+  color: var(--oliva-escuro); /* 10.49:1 */
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rodape__whatsapp:hover {
+  background: var(--branco);
+}
+
+.rodape__whatsapp svg {
+  flex: none;
+}
+
+/* galho espelhado: entra pela borda direita e avança um pouco sobre o creme do #fim
+   (no espaço do respiro da seção, sem chegar nos selos nem no QR) */
+.rodape {
+  position: relative;
+}
+
+.vida-galho-rodape {
+  position: absolute;
+  z-index: 2;
+  top: calc(-0.6 * var(--pad-secao-fim, 1.75rem));
+  right: -1.5rem;
+  width: clamp(9rem, 4rem + 14vw, 18rem);
+  height: auto;
+  scale: -1 1;
 }
 
 .rodape__dominio {
