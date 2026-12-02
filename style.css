@@ -1658,9 +1658,9 @@ html {
   font-size: 0.5em;
 }
 
-.consumo__medida figcaption {
-  font-size: var(--fs-card);
-  line-height: 1.5;
+/* "COMPUTADOR DE BORDO" é longo: espaçamento das letras menor que o padrão do visor */
+.consumo__visor .visor__rotulo {
+  letter-spacing: 0.12em;
 }
 
 .consumo__nota {
@@ -1706,21 +1706,58 @@ html {
   stroke-linejoin: round;
 }
 
+/* "Ver galeria completa": botão de verdade — creme cheio, texto oliva-escuro (10.49:1),
+   ≥ 48px de altura, sombra de adesivo; no celular ocupa a largura toda */
 .botao-ver {
-  font-size: 1rem;
-  border: 2px solid var(--creme);
-  color: var(--creme);
-  width: fit-content;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.5rem;
+  font-size: 1.0625rem;
+  background: var(--creme);
+  color: var(--oliva-escuro);
+  border: 3px solid var(--branco);
+  box-shadow: 0 4px 0 rgb(0 0 0 / 0.28), 0 8px 18px rgb(0 0 0 / 0.25);
+  width: 100%;
   margin-inline: auto;
 }
 
-.botao-ver:hover {
-  background: rgb(249 237 222 / 0.12);
+.botao-ver__icone {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
 }
 
+.botao-ver:hover {
+  background: var(--branco);
+}
+
+.botao-ver:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.28), 0 4px 10px rgb(0 0 0 / 0.2);
+}
+
+/* aberta: o botão vira contorno (a galeria já está na tela) */
 .fotos__completa[open] > .botao-ver {
-  background: var(--creme);
-  color: var(--oliva-escuro);
+  background: transparent;
+  color: var(--creme); /* 10.49:1 no oliva-escuro */
+  border-color: var(--creme);
+  box-shadow: none;
+}
+
+@media (max-width: 22.5rem) {
+  .botao-ver {
+    padding-inline: 1rem;
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 40rem) {
+  .botao-ver {
+    width: fit-content;
+  }
 }
 
 .fotos__completa > .fotos__filtros:not([hidden]),
@@ -1831,7 +1868,7 @@ html {
 
 @media (min-width: 52rem) {
   .fotos__topo {
-    padding-right: 17rem; /* espaço do botão "Ver galeria completa" */
+    padding-right: 19rem; /* espaço do botão "Ver galeria completa" */
   }
   /* fechado, o <details> só tem o botão (absoluto): não deixa vão na grade */
   .fotos__completa:not([open]) {
@@ -2449,7 +2486,7 @@ html.sem-rolagem {
   margin-top: 0.75rem;
   text-align: right;
   font-family: var(--fonte-titulo);
-  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem);
+  font-size: clamp(1.45rem, 1.25rem + 0.9vw, 1.9rem);
   line-height: 1.1;
   color: var(--verde-oliva); /* 8.83:1 no branco */
 }
@@ -2580,6 +2617,12 @@ body {
 .fim__acao {
   display: grid;
   gap: 0.5rem;
+}
+
+.fim__chamada {
+  font-weight: 700;
+  text-align: center;
+  color: var(--verde-oliva); /* 7.65:1 no creme */
 }
 
 .fim__acao .botao {
@@ -2969,7 +3012,8 @@ body {
 }
 
 .rodape__dominio {
-  white-space: nowrap; /* se quebrar, o "·" desce junto com o domínio */
+  display: block; /* o domínio fica na linha de baixo */
+  white-space: nowrap;
 }
 
 /* ============ Reveal (fade + slide de entrada) ============

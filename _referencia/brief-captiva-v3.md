@@ -28,7 +28,7 @@ Quem escaneou o QR já está curioso. O site não precisa convencer do zero: pre
 |---|-------|--------------------|----------|--------------|--------|
 | 1 | Hero | — | "Tô vendendo... Quer comprar?" + preço + WhatsApp | Cena do folder (recorte da arte, sem texto e sem QR) | ✅ pronta |
 | 2 | O carrão | detalhes | Espaço, conforto, câmbio automático, piloto automático, engate. Ficha técnica curta | portas-abertas | ✅ pronta |
-| 3 | O lado alcoólatra | lado alcoólatra | A confissão + **consumo real** (cidade/estrada) num card "Consumo (média real)" ao lado | Foto_Principal_v2 (bomba na boca) | ✅ pronta (layout final) |
+| 3 | O lado alcoólatra | lado alcoólatra | A confissão + **consumo indicado pelo computador de bordo (~8 km/l, aproximado)** num card "Consumo (computador de bordo)" ao lado | Foto_Principal_v2 (bomba na boca) | ✅ pronta (layout final) |
 | 4 | 76 fotos, zero maquiagem | mais fotos | Galeria com filtros: Todas (76), Por fora (27), Por dentro (23), Detalhes (26). **Decisão: "lateral" entra no filtro Por fora (27)** (externa 20 + lateral 7) | fotos reais | ✅ pronta |
 | 5 | Ficha corrida | detalhes | Destaque "arrefecimento renovado em 2026", linha do tempo 2024–2026, selos IPVA/licenciamento 2026, idade com charme (sem número de donos), marcas de uso (8 recortes em polaroid). Notas disponíveis na visita | `img/recortes/*.webp` (notas fiscais ficam fora do site) | ✅ pronta |
 | 6 | Fim da história | — | Ficha técnica ao lado do fechamento "Começo da sua." + condições da venda + WhatsApp | CarronoMorro (`carro-no-morro.webp`) + QR em SVG local (só desktop) + rodapé | ✅ pronta (layout final) |
@@ -36,9 +36,9 @@ Quem escaneou o QR já está curioso. O site não precisa convencer do zero: pre
 **Bloco #historia** (autorizado pelo dono, Parte 1 da reestruturação): "A história da minha Captiva" entre a faixa de ícones e o #carrao — texto curto, polaroid com foto real, lista "O que ela já viveu" e o cartoon beberrão sem fundo. Não é uma 7ª seção de venda: não traz dado novo do carro.
 
 **Layout final do dono** (26–27/11/2026, referência `_referencia/EuQueroEhAssim.png`): barra fixa → hero (cena de Brasília, preço, WhatsApp) → faixa de 8 ícones → #historia → #carrao (bloco verde) → #fotos (tira de miniaturas + galeria completa no `details`) → três faixas com dois blocos lado a lado no desktop e empilhados no celular:
-- **#alcoolatra** (~60/40): card com a cena da bomba, h2 "O frentista já sabe o nome dela." e o "De onde vem a sede?"; "Ver o lado alcoólatra completo" abre "Tanque cheio" e "Ela até faz regime." · card "Consumo (média real)" com os visores Cidade 7,2 / Estrada 9,7.
+- **#alcoolatra** (~60/40): card com a cena da bomba, h2 "O frentista já sabe o nome dela." e o "De onde vem a sede?"; "Ver o lado alcoólatra completo" abre "Tanque cheio" e "Ela até faz regime." · card "Consumo (computador de bordo)" com os visores "COMPUTADOR DE BORDO ~8 km/l" e "TANQUE 73 L".
 - **#ficha** (~60/40): "Manutenção e histórico" com 6 itens só de dados reais; "Ver ficha corrida completa" abre todo o histórico · card "Transparência sempre" com o bilhete do dono; "Ver o combinado" abre a lista.
-- **#fim** (~40/60): ficha técnica (8 itens) · "Começo da sua." em cena (preço, botão "Quero ver ela de perto", Águas Claras, aviso de ligação); embaixo os 3 selos de condição + QR (só desktop) → rodapé.
+- **#fim** (~40/60): ficha técnica (8 itens) · "Começo da sua." em cena (preço com "Faça sua proposta", "Gostou dela? Faça sua proposta." + botão "Quero fazer uma proposta", Águas Claras, aviso de ligação); embaixo os 3 selos de condição + QR (só desktop) → rodapé.
 Tudo o que estava no site continua lá (conferido por script); o que não cabe na primeira olhada fica em `<details>` nativo, que funciona sem JS.
 
 **Camada de vida** (30/11/2026, autorizada pelo dono): decoração do Cerrado sem texto nem informação — galho, estrada, vegetação e folhas em volta do #historia/#carrao/#ficha, e o rodapé vira uma cena de Pirenópolis com a faixa verde-oliva na base. Nunca cobre conteúdo; não são cartoons novos do carro.
@@ -57,10 +57,8 @@ Tudo o que estava no site continua lá (conferido por script); o que não cabe n
 - Segurança (fonte: manual do proprietário, seção 7 e p. 6-66): **ABS, airbags frontais, laterais e de cortina, controle de tração e de estabilidade** — linha "Segurança" na ficha técnica
 - Botão ECO (do lado da alavanca) — fonte: manual do proprietário, p. 6-54: troca de marcha antecipada, acelerador menos sensível, marcha lenta 625 ± 25 rpm; **sem número de consumo**
 - **NÃO tem sensor de estacionamento**
-- Consumo real: **cidade 7,2 km/l · estrada 9,7 km/l**
-- Consumo oficial de ficha (fábrica): **cidade 10,0 km/l · estrada 14,9 km/l** — só para a piada, nunca como consumo do carro
+- Consumo: **~8 km/l, indicado pelo computador de bordo, com gasolina (aproximado)**. Não houve medição: não publicar outro número (cidade/estrada, fábrica ou autonomia).
 - Peso: **1.680 kg** (ficha de fábrica)
-- Autonomia calculada (73 L × consumo real): **~525 km na cidade · ~700 km na estrada**
 - Donos: **não mencionar número de donos no site; contado na visita.**
 - Onde ver: **Águas Claras, Brasília/DF**
 - Final da placa: não divulgar por enquanto

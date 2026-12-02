@@ -21,7 +21,7 @@ Ordem na página (layout final do dono, Partes 1 e 2): `hero` → faixa de ícon
 |---|----|-------|--------------|--------|
 | 1 | `hero` | Tô vendendo... Quer comprar? + preço + WhatsApp | `img/cartoon/brasilia-desktop-{1280,1920}.webp` + `brasilia-mobile-{720,1080}.webp` (cena de Brasília com a Torre de TV, full-bleed; `folder-cena` saiu do hero mas fica no repo) | ✅ pronta (layout novo, sessão A) |
 | 2 | `carrao` | O carrão (espaço, conforto, câmbio/piloto automático, engate, ficha curta) | `img/cartoon/portas-abertas.webp` | ✅ pronta |
-| 3 | `alcoolatra` | O lado alcoólatra (confissão + card "Consumo (média real)") | `img/cartoon/bomba-na-boca{-800,}.webp` | ✅ pronta (layout final) |
+| 3 | `alcoolatra` | O lado alcoólatra (confissão + card "Consumo (computador de bordo)") | `img/cartoon/bomba-na-boca{-800,}.webp` | ✅ pronta (layout final) |
 | 4 | `fotos` | 76 fotos, zero maquiagem (galeria com filtros, lê `fotos.json`) | `img/fotos/*.avif` + `img/fotos/thumbs/*.webp` | ✅ pronta |
 | 5 | `ficha` | Manutenção e histórico (6 itens + ficha corrida completa no `details`) + card "Transparência sempre" | `img/recortes/*.webp` (notas fiscais nunca entram) | ✅ pronta (layout final) |
 | 6 | `fim` | Ficha técnica + fechamento "Começo da sua." (preço + WhatsApp) + selos de condição + QR | `img/cartoon/carro-no-morro{-800,}.webp` + `img/qr-whatsapp.svg` | ✅ pronta (layout final) |
@@ -39,7 +39,7 @@ Ordem na página (layout final do dono, Partes 1 e 2): `hero` → faixa de ícon
 
 ### Layout final do dono (Parte 2): pares de blocos
 Referência: `_referencia/EuQueroEhAssim.png`. As três últimas seções são faixas com **dois blocos lado a lado a partir de 64rem** (`.par`; empilhados abaixo disso). Padding compacto como #historia/#carrao/#fotos.
-- **I · #alcoolatra** (`.par--60`): `.bloco.alcool` (card creme com borda oliva) = cabeçalho (bomba no círculo **amarelo** — exceção pedida pelo dono, traço azul-marinho — + etiqueta + h2 menor), imagem paisagem à esquerda (no celular abre o card), abertura + "De onde vem a sede?…" à direita; `details` "Ver o lado alcoólatra completo" com os cartões "Tanque cheio" e "Ela até faz regime.". Ao lado, `aside.cartao.consumo` "Consumo (média real)": visores Cidade/Estrada com ícones de prédio e estrada, as duas legendas e a nota do dono. O link do hero aponta pra `#alcoolatra`.
+- **I · #alcoolatra** (`.par--60`): `.bloco.alcool` (card creme com borda oliva) = cabeçalho (bomba no círculo **amarelo** — exceção pedida pelo dono, traço azul-marinho — + etiqueta + h2 menor), imagem paisagem à esquerda (no celular abre o card), abertura + "De onde vem a sede?…" à direita; `details` "Ver o lado alcoólatra completo" com os cartões "Tanque cheio" e "Ela até faz regime.". Ao lado, `aside.cartao.consumo` "Consumo (computador de bordo)": visores "COMPUTADOR DE BORDO ~8 km/l" (ícone de velocímetro) e "TANQUE 73 L" (ícone de bomba), sem legendas de fábrica, e a nota "Valor aproximado indicado pelo computador de bordo, com gasolina." O link do hero aponta pra `#alcoolatra`.
 - **J · #ficha** (`.par--60`): `.bloco.corrida` = chave + "Manutenção e histórico" + h2 "Mimada, e com nota fiscal." menor; 6 itens com ícone (`ul.itens`, 3×2 em todas as larguras; `&shy;` em "Arrefeci­mento" e "licencia­mento" pro 320px), só dados reais; `details` "Ver ficha corrida completa" com tudo o que havia (abertura R$ 15 mil, arrefecimento, Manutenção por ano, selos IPVA/licenciamento, skincare, Marcas de uso com polaroids). Ao lado, `aside.cartao.cartao--claro.transparencia` "Transparência sempre" (cabeçalho `--verde-claro`, aperto de mão): bilhete do dono + `details` "Ver o combinado".
 - **K · #fim** (`.par--40`): `aside.ficha` (ficha técnica, card `--oliva-escuro`, 8 itens, altura natural no topo — não estica) + `.fim__banner` (no par, a imagem vira 19:10 com `object-fit: cover`, mostrando só y 20–90 % da arte: tampa aberta, pessoas, Torre e rodas inteiras); embaixo `.fim__base` = 3 selos numa linha + QR com legenda (só ≥ 52rem).
 - `details.mais` = "Ver … completo" nativo (funciona sem JS); setinha desenhada em CSS, sem texto. Não colocar `.reveal` dentro de `details`.
@@ -50,7 +50,7 @@ Referência: `_referencia/EuQueroEhAssim.png`. As três últimas seções são f
 - Polaroids inclinam com a propriedade `rotate` (não `transform`) pra não brigar com o `.reveal`.
 
 ### Decisões do fim (#fim)
-- Classes com prefixo `fim__` / `local` / `rodape` (`bilhete` e `combinado` foram pro card "Transparência sempre" do #ficha). Fechamento em cena: `.fim__banner` (carro-no-morro) com etiqueta + h2 "Começo da sua." no céu e `.fim__painel` colado embaixo: visor **verde-escuro** "R$ 40.000 / negociável · só à vista", botão grande "Quero ver ela de perto", pino "Águas Claras, Brasília/DF" e o aviso de ligação (visor ao lado do botão a partir de 40rem). Nada cobre a Captiva, as pessoas, a Torre nem a cidade. Abaixo do par: 3 `.fim__selo` numa linha (empilhados < 30rem) + QR com legenda.
+- Classes com prefixo `fim__` / `local` / `rodape` (`bilhete` e `combinado` foram pro card "Transparência sempre" do #ficha). Fechamento em cena: `.fim__banner` (carro-no-morro) com etiqueta + h2 "Começo da sua." no céu e `.fim__painel` colado embaixo: visor **verde-escuro** "R$ 40.000 / Faça sua proposta", chamada "Gostou dela? Faça sua proposta.", botão grande "Quero fazer uma proposta", pino "Águas Claras, Brasília/DF" e o aviso de ligação (visor ao lado do botão a partir de 40rem). Nada cobre a Captiva, as pessoas, a Torre nem a cidade. Abaixo do par: 3 `.fim__selo` numa linha (empilhados < 30rem) + QR com legenda.
 - QR (`img/qr-whatsapp.svg`) gerado uma vez com segno (nível M, azul-marinho sobre branco, margem de 4 módulos) e verificado decodificando para a URL exata (também recortado da tela a 1x). Exibido a 176px (11rem), só no desktop (≥ 52rem); no celular fica `display:none` e não é baixado. Mudou a URL, regenera e verifica de novo.
 - O site fecha no `<footer class="rodape">` (fora do `<main>`): cena de Pirenópolis com a vegetação em primeiro plano na base e a onda verde-oliva do folder (`.rodape__onda`) virando a faixa do texto. A `.fim__onda` saiu.
 
@@ -66,7 +66,7 @@ Referência: `_referencia/EuQueroEhAssim.png`. As três últimas seções são f
 - Vegetação (`.vegetacao`, 4 tiles, pares espelhados): divisa #historia → #carrao e base da cena do rodapé; 60px no celular, ~106px em 1366, 130px em 1920+.
 - Folhas (estáticas): junto ao coração do h2 do #historia e nos cantos do card do #carrao (topo esquerdo) e do bloco do #ficha (topo direito).
 - Rodapé: `pirenopolis` em `object-fit: cover` (220px no celular, `26vw` até 28rem no desktop), `object-position` 50% 38% pra igreja ficar inteira acima da faixa; o topo se dissolve no creme (máscara de 15 %). A vegetação é o primeiro plano da praça: nasce da faixa oliva (a onda passa na frente da base) e tem um vão no centro (máscara 37–63 %) pra nunca cobrir a igreja. Nada de vegetação no topo da cena. Texto branco na faixa oliva (8.83:1).
-- `.cartao` = cabeçalho verde-oliva (ícone + h3 branco) + corpo `--creme-claro`. Usado em "Consumo (média real)", "Tanque cheio", ECO, arrefecimento, "Manutenção por ano" e "Transparência sempre" (`.cartao--claro`: cabeçalho `--verde-claro` com texto oliva-escuro). Os cards do #carrao continuam `.card` (ícone no círculo; abaixo de 40rem viram horizontais compactos, ícone à esquerda — a lista de cards caiu 38% em 412px). `.bloco` = card principal de cada par (creme claro, borda oliva).
+- `.cartao` = cabeçalho verde-oliva (ícone + h3 branco) + corpo `--creme-claro`. Usado em "Consumo (computador de bordo)", "Tanque cheio", ECO, arrefecimento, "Manutenção por ano" e "Transparência sempre" (`.cartao--claro`: cabeçalho `--verde-claro` com texto oliva-escuro). Os cards do #carrao continuam `.card` (ícone no círculo; abaixo de 40rem viram horizontais compactos, ícone à esquerda — a lista de cards caiu 38% em 412px). `.bloco` = card principal de cada par (creme claro, borda oliva).
 
 ## Dados oficiais (não alterar, não completar)
 - Preço: **R$ 40.000, negociável**
@@ -79,10 +79,8 @@ Referência: `_referencia/EuQueroEhAssim.png`. As três últimas seções são f
 - Segurança (fonte: manual do proprietário, seção 7 e p. 6-66): **ABS, airbags frontais, laterais e de cortina, controle de tração e de estabilidade** — linha "Segurança" na ficha técnica
 - Botão ECO (do lado da alavanca) — fonte: manual do proprietário, p. 6-54: troca de marcha antecipada, acelerador menos sensível, marcha lenta 625 ± 25 rpm; **sem número de consumo**
 - **NÃO tem sensor de estacionamento** (nunca dizer que tem)
-- Consumo real: **cidade 7,2 km/l · estrada 9,7 km/l**
-- Consumo oficial de ficha (fábrica): **cidade 10,0 km/l · estrada 14,9 km/l** — só para a piada, nunca como consumo do carro
+- Consumo: **~8 km/l, indicado pelo computador de bordo, com gasolina (aproximado)**. Não houve medição: não publicar outro número (cidade/estrada, fábrica ou autonomia).
 - Peso: **1.680 kg** (ficha de fábrica)
-- Autonomia calculada (73 L × consumo real): **~525 km na cidade · ~700 km na estrada**
 - Donos: **não mencionar número de donos no site; contado na visita.**
 - Onde ver: **Águas Claras, Brasília/DF**
 - Final da placa: não divulgar
@@ -109,7 +107,7 @@ Referência: `_referencia/EuQueroEhAssim.png`. As três últimas seções são f
 ## Direção visual e paleta
 **O site é o folder ganhando vida:** carro sempre dentro de cena ilustrada, título adesivo em Lilita One, creme + azul-marinho + verde-oliva, rabiscos à mão, faixa ondulada.
 
-Variáveis em `:root` do `style.css` (hex medidos em `_referencia/folder.png`):
+Variáveis em `:root` do `style.css` (hex tirados de `_referencia/folder.png`):
 | Variável | Hex | Uso |
 |---|---|---|
 | `--creme` | `#F9EDDE` | fundo da página e das faixas |
