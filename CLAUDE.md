@@ -132,6 +132,11 @@ Mensagem: "Oi, Marcus! Vi o site da Captiva e quero saber mais sobre ela (inclus
 - **Todo botão de WhatsApp do site usa exatamente esta URL, sem variação** (nem no texto, nem nos parâmetros).
 - **Contato só por WhatsApp; o dono não atende ligação de número desconhecido; o número não aparece escrito no site** (só dentro da URL do `wa.me` e do QR).
 
+## Compartilhamento (Open Graph / Twitter Card)
+- No `<head>`: og:type, og:url, og:locale (pt_BR), og:site_name, og:title, og:description, og:image (+ type, 1200×630, alt) e twitter:card `summary_large_image` com title/description/image/alt.
+- **Exceção à regra de caminhos relativos:** og:url e og:image usam URL absoluta de **produção** (`https://captiva.marcustmelo.com/…`), porque WhatsApp/Facebook/Instagram só leem URL absoluta. No dev a prévia de link aponta pra produção (de propósito; nada aponta pra `dev.`).
+- `img/og-captiva.jpg` (1200×630, JPEG q86): foto real `IMG_1138` só aparada nas sobras (sem tratamento, placa com a tarja original) como "foto adesivo" à direita; título adesivo, selo "R$ 40 MIL" e pílula do domínio à esquerda; nada cobre o carro nem a Torre. Mudou preço/título → regenera.
+
 ## Favicon
 - `img/favicon.svg` (gota de gasolina verde-oliva, contorno branco, sorrisinho — nada de logo de marca) + `img/favicon-32.png` (transparente) + `img/apple-touch-icon.png` (180×180, fundo creme), PNGs renderizados a partir do SVG.
 
