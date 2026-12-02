@@ -253,3 +253,37 @@
   window.addEventListener('resize', desenhar);
   desenhar();
 })();
+
+// (e) Menu: destaca o link da seção que está na tela (aria-current="true").
+//     Observa as seções numa faixa no meio-alto da tela; vence a última (na ordem da
+//     página) que cruza a faixa. Hero e #fim (fora a ficha técnica) não têm link: nada
+//     fica destacado. Sem JS, nenhum item é destacado e os links funcionam normalmente.
+(function menuAtivo() {
+  if (!('IntersectionObserver' in window)) return;
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.barra__nav a[href^="#"]'));
+  var alvos = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); })
+                   .filter(Boolean);
+  if (!alvos.length) return;
+
+  var naFaixa = {};
+  var atual = null;
+
+  function marcar(id) {
+    if (id === atual) return;
+    atual = id;
+    links.forEach(function (a) {
+      if (id && a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  var observer = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) { naFaixa[e.target.id] = e.isIntersecting; });
+    var escolhido = null;
+    alvos.forEach(function (el) { if (naFaixa[el.id]) escolhido = el.id; });
+    marcar(escolhido);
+  }, { rootMargin: '-30% 0px -60% 0px' });
+
+  alvos.forEach(function (el) { observer.observe(el); });
+})();

@@ -27,7 +27,7 @@ Ordem na página (layout final do dono, Partes 1 e 2): `hero` → faixa de ícon
 | 6 | `fim` | Ficha técnica + fechamento "Começo da sua." (preço + WhatsApp) + selos de condição + QR | `img/cartoon/carro-no-morro{-800,}.webp` + `img/qr-whatsapp.svg` | ✅ pronta (layout final) |
 
 ### Decisões do layout novo (barra + hero + faixa de ícones)
-- Barra superior fixa (`.barra`, `--barra: 3.5rem`, máx. 56px) fora do `<main>`: marca em texto (sem logo/marca registrada), âncoras #carrao/#alcoolatra/#fotos/#ficha a partir de 52rem, botão de WhatsApp (só ícone, 44px, no celular; com texto a partir de 64rem). Âncoras: `html { scroll-padding-top: var(--barra) }` + `scroll-margin-top: calc(0.75rem - var(--pad-secao))` nas seções.
+- Barra superior fixa (`<header class="barra">`, sticky) fora do `<main>`. **Celular (< 52rem):** compacta como antes — marca em texto + botão redondo de WhatsApp (44px), `--barra: 3.5rem`. **Desktop (≥ 52rem):** barra creme arredondada flutuando 0.5rem abaixo do topo (`--barra: 5.25rem` = folga + 76px), marca "Chevrolet Captiva" + versão (sem logo), divisores finos, menu de ícones (ícone em cima, nome embaixo): A história · O carrão · Fotos · Lado alcoólatra · Manutenção e, a partir de 1440px (90rem), Ficha técnica (`#ficha-tecnica`, o `aside` da ficha técnica no #fim). Item da seção na tela = pílula verde-oliva com ícone e texto brancos (8.83:1) e tracinho amarelo; quem marca é o `script.js` (IntersectionObserver numa faixa a 30–40 % da altura da tela, `aria-current="true"`). Sem JS nada fica destacado. Texto do botão de WhatsApp só a partir de 1280px (80rem); a nav nunca espreme — em 832px quem cede é a linha da versão (reticências). Duas folhas existentes (`folha-2`, `folha-4`) nos cantos da barra, só no desktop. Âncoras: `html { scroll-padding-top: var(--barra) }` + `scroll-margin-top: calc(0.75rem - var(--pad-secao))` nas seções (inclusive #historia) e `0.75rem` na ficha técnica.
 - Hero: cena de Brasília full-bleed com `<picture>` (retrato até 51.99rem). Marca do gerador de IA removida cortando 180px da borda direita das artes originais. O carro nunca fica sob texto. Celular: na cena só o título (céu) e o painel do preço (grama); subtítulo + link vêm logo depois do hero, no creme; a cena sobe só o necessário (`--chao`) pra mostrar o vidro da Torre inteiro. Desktop: título no céu à esquerda (a partir de 75rem desce até logo abaixo do avião, que fica inteiro), cartão do subtítulo embaixo dele, oferta num painel à direita; enquadramento calculado em `--corte-topo`/`--corte-base`. Barra com fundo creme 100% opaco.
 - Hero no desktop (≥ 52rem): altura `max(35rem, 43.6vw + 4.5rem)` = base do carro (82% da arte, menos o corte do topo de 5.37vw) + sobreposição da faixa (2rem) + onda (2.5rem). A Captiva fica inteira acima da faixa de 1280 a 2560px (conferido por script: 40px de folga, nada cruza o carro).
 - Faixa de ícones (`ul.destaques`) entre o hero e o #carrao — não é seção. 4×2 no celular, 8 colunas a partir de 52rem.
@@ -180,4 +180,15 @@ Mensagem: "Oi, Marcus! Vi o site da Captiva e quero saber mais sobre ela (inclus
 3. Confere com curl: `https://dev.captiva.marcustmelo.com/` responde **200**; `/CLAUDE.md` e `/_referencia/brief-captiva-v3.md` respondem **404**.
    ```
    for p in / /CLAUDE.md /_referencia/brief-captiva-v3.md; do echo "$p $(curl -s -o /dev/null -w '%{http_code}' https://dev.captiva.marcustmelo.com$p)"; done
+   ```
+
+## Produção — SÓ quando o dono pedir explicitamente
+Publica em produção o que já está validado no dev (copia o dev inteiro; não sai da pasta de trabalho):
+1. ```
+   rsync -a --delete /opt/captiva-dev/ /opt/captiva/
+   ```
+   (o usuário `marcus` é dono de `/opt/captiva` e tem escrita — conferido em 02/12/2026; não precisa de root)
+2. Mesmas checagens com curl, no domínio de produção: `/` **200**; `/CLAUDE.md` e `/_referencia/brief-captiva-v3.md` **404**.
+   ```
+   for p in / /CLAUDE.md /_referencia/brief-captiva-v3.md; do echo "$p $(curl -s -o /dev/null -w '%{http_code}' https://captiva.marcustmelo.com$p)"; done
    ```
