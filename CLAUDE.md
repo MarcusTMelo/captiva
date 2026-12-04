@@ -149,7 +149,7 @@ Mensagem: "Oi, Marcus! Vi o site da Captiva e quero saber mais sobre ela (inclus
 - Pinning / sticky de cena. (**Barra superior fixa permitida** — `<header class="barra">` com `position: sticky`; pinning de cenas e scroll-jacking continuam proibidos.)
 - Bibliotecas de smooth scroll ou scroll animation (Lenis, Locomotive, GSAP ScrollTrigger etc.).
 - Qualquer framework ou build step (nada de npm, bundler, package.json).
-- APIs de terceiros — inclusive QR code: gerar SVG local.
+- APIs de terceiros — inclusive QR code: gerar SVG local. **Exceção autorizada pelo dono (04/12/2026): Google Analytics 4** (`G-GSYVS6KLXR`, propriedade marcustmelo.com), injetado por um script inline no `<head>` só quando `location.hostname === "captiva.marcustmelo.com"` — o dev não carrega nada do Google. Cliques no WhatsApp (link externo `wa.me`) entram na medição otimizada do GA4 como cliques de saída.
 - Caminhos absolutos ou apontando para `dev.`.
 - Inventar dados do carro.
 - Divulgar o final da placa.
